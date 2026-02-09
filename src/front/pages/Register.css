@@ -15,6 +15,30 @@
     transform: scale(1.003)
 }
 
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.modal-container {
+  background-color: black;
+  color: white;
+  padding: 30px 50px;
+  border-radius: 20px;
+  border: 1px solid grey;
+  box-shadow: 5px 5px 15px black;
+  text-align: center;
+}
+
 .input-modifier{
   transition: transform 0.1s ease-out
 }

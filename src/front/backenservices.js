@@ -45,7 +45,7 @@ export const register = async (user, navigate)=>{
     })
     if(!response.ok){
         alert("Oh no :( something went wrong")
-        return
+        return false
     }
     alert("User created succesfully, now you can login :)")
     navigate("/")

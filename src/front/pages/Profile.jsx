@@ -21,7 +21,8 @@ export const Profile = () => {
 
     }
 
-
+    console.log(userProfile);
+    
 
 
     useEffect(() => {
@@ -51,7 +52,7 @@ export const Profile = () => {
 
                         <div className="img-container">
                             <img
-                                src="https://preview.redd.it/2mhrqnmb7s941.jpg?width=640&crop=smart&auto=webp&s=eb0d3c670db7c68a4ba5c5c3a9a4868b2c4b54dd"
+                                src={userProfile.img ? (userProfile.img):("https://preview.redd.it/2mhrqnmb7s941.jpg?width=640&crop=smart&auto=webp&s=eb0d3c670db7c68a4ba5c5c3a9a4868b2c4b54dd")}
                                 alt="Profile picture"
                             />
                         </div>
@@ -59,7 +60,7 @@ export const Profile = () => {
                         <h1 className="text-title text-center text-light mt-4 mb-4">
                             {userProfile.user_name}
                         </h1>
-                        <p className="text-small text-light">hagas lo que hagas no intentes sacar la imagen de su contenedor porfis </p>
+                        <p className="text-small text-light text-center">hagas lo que hagas no intentes arrastrar la imagen fuera de su contenedor porfis </p>
                     </div>
                 </div>
 

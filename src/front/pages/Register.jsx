@@ -11,11 +11,13 @@ export const Register = () => {
     const [visiblePassword, setVisiblePassword] = useState(false)
     const [visibleCheck, setVisibleCheck] = useState(false)
     const [matchPassword, setMatchPassword] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
 
     const navigate = useNavigate()
     const [user, setUser] = useState({
         user_name: "",
         email: "",
+        img: "",
         password: "",
         password2: ""
     })
@@ -41,7 +43,7 @@ export const Register = () => {
         setMatchPassword(false)
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         if (!user.user_name || !user.email || !user.password) {
             alert("Username, email & password are required")
@@ -52,15 +54,27 @@ export const Register = () => {
             return
         }
         const { password2, ...userData } = user;
+        setIsLoading(true)
         setMatchPassword(false)
-        register(userData, navigate)
-
+        const response = await register(userData, navigate)
+        if (response === false)
+            setIsLoading(false)
     }
 
     return (
         <>
             <div className="container">
                 <h1 className="text-title text-center text-light mb-4 ">Register</h1>
+                {isLoading && (
+                    <div className="modal-overlay">
+                        <div className="modal-container">
+                            <p>Loading...</p>
+                            <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
                 <form className="formContainer" onSubmit={handleSubmit}>
                     <div className="mb-3">
                         <label
@@ -92,7 +106,22 @@ export const Register = () => {
                             onChange={handleChange}
                             aria-describedby="emailHelp"
                         />
-                        <div id="emailHelp" className="" style={{"color": "grey"}}>We'll never share your email with anyone else.</div>
+                        <div id="emailHelp" className="" style={{ "color": "grey" }}>We'll never share your email with anyone else.</div>
+                    </div>
+                     <div className="mb-3">
+                        <label
+                            htmlFor="img"
+                            className="form-label"
+                        >Profile picture URL
+                        </label>
+                        <input
+                            type="text"
+                            className="form-control input-modifier"
+                            id="img"
+                            name="img"
+                            value={user.img}
+                            onChange={handleChange}
+                        />
                     </div>
 
                     <label htmlFor="password" className="form-label">Password</label>
@@ -164,7 +193,7 @@ export const Register = () => {
                     <div>
 
                         {matchPassword &&
-                        <p className="password-alert text-danger fw-semibold form-text mb-3">*Passwords doesnt match*</p>}
+                            <p className="password-alert text-danger fw-semibold form-text mb-3">*Passwords doesnt match*</p>}
                     </div>
 
                     <div className="container-buttons">

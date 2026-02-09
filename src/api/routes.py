@@ -30,6 +30,9 @@ def register():
     username = data.get('user_name')
     email = data.get('email')
     password = data.get('password')
+    img = data.get('img')
+    
+
     print(data)
     if not email or not password or not username:
         return jsonify({"error": "the username, email & password are required"}), 400
@@ -43,7 +46,8 @@ def register():
     if existing_username:
         return jsonify({"Error": "This username already exists"}), 400
     new_user = User(user_name = username,
-                    email = email )
+                    email = email,
+                    img = img )
     
     new_user.set_password(password)
 

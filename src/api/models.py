@@ -9,6 +9,7 @@ class User(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_name: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
+    img: Mapped[str] = mapped_column(nullable=True)
     password_hash: Mapped[str] = mapped_column(nullable=False)
     
     def set_password(self, password):
@@ -23,5 +24,6 @@ class User(db.Model):
             "id": self.id,
             "user_name": self.user_name,
             "email": self.email,
+            "img": self.img
             
         }
